@@ -1,0 +1,6 @@
+name: "item"
+instances {
+  id: "speed_boots"
+  prototype: "/upgrader/item/speed_boots.go"
+}
+scale_along_z: 0

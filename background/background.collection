@@ -1,0 +1,10 @@
+name: "background"
+instances {
+  id: "cloud"
+  prototype: "/background/cloud.go"
+}
+instances {
+  id: "ocean"
+  prototype: "/background/ocean.go"
+}
+scale_along_z: 0

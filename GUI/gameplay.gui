@@ -1,0 +1,27 @@
+script: "/GUI/gameplay.gui_script"
+fonts {
+  name: "default"
+  font: "/builtins/fonts/default.font"
+}
+fonts {
+  name: "karmatic"
+  font: "/assets/fonts/karmatic.font"
+}
+nodes {
+  position {
+    x: 270.0
+    y: 900.0
+    z: 1.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "0"
+  font: "karmatic"
+  id: "score"
+  inherit_alpha: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

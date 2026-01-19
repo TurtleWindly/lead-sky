@@ -1,0 +1,25 @@
+go.property("cloud_speed", 300)
+local size
+
+function init(self)
+	size = go.get("#sprite", "size")
+end
+
+function update(self, dt)
+	local position = go.get_position()
+	position.y = position.y - self.cloud_speed * dt
+	if position.y + size.y * 0.5 <= 0 then
+		go.delete()
+		-- index = 1 equal to cloud
+		msg.post("/background", "create_bg", { index = 1, size = size})
+	end
+	go.set_position(position)
+end
+
+
+function on_message(self, message_id, message, sender)
+	-- Add message-handling code here
+	-- Learn more: https://defold.com/manuals/message-passing/
+	-- Remove this function if not needed
+end
+

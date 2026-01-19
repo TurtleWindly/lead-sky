@@ -1,0 +1,51 @@
+go.property("spawn_rate", 1)
+
+local screen = {
+	width = tonumber(sys.get_config("display.width")),
+	height = tonumber(sys.get_config("display.height"))
+}
+
+local ENEMY_TYPES = {
+	"/enemy/normal_enemy.goc",
+	"/enemy/shotter_enemy.goc",
+}
+
+local current_enemy_prototype
+
+-- Helper function to change the prototype
+local function set_new_prototype( new_prototype_url)
+	-- Unload previous resources if needed (only if dynamically loaded)
+	factory.unload("#enemy_factory") 
+
+	-- Set the new prototype for the factory
+	factory.set_prototype("#enemy_factory", new_prototype_url)
+
+	-- Update the script variable to track the change
+	current_enemy_prototype = new_prototype_url
+end
+
+-- Helper function to spawn given enemy by its type:
+local function spawn_enemy()
+
+	local position = go.get_position()
+
+	-- This will make the position one out of (-180, -90, 0, 90, 180):
+	position.x = position.x + math.random(0, screen.width)
+	local prototype = ENEMY_TYPES[math.random(#ENEMY_TYPES)]
+	if current_enemy_prototype ~= prototype then
+		set_new_prototype(prototype)
+	end
+	-- Create enemy with passed properties
+	factory.create("#enemy_factory", position)
+end
+
+function init(self)
+	timer.delay(self.spawn_rate, true, function ()
+		spawn_enemy()
+	end)
+end
+
+function update(self, dt)
+	
+end
+

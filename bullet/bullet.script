@@ -1,0 +1,27 @@
+go.property("speed", 1000)
+go.property("damage", 1)
+go.property("y_axis", 1)
+
+local screen = {
+	width = tonumber(sys.get_config("display.width")),
+	height = tonumber(sys.get_config("display.height"))
+}
+
+function update(self, dt)
+	local current_pos = go.get_position()
+	if current_pos.x >= screen.width or current_pos.y >= screen.height then
+		go.delete()
+	elseif current_pos.y <= 0 then
+		go.delete()
+	end
+	local new_pos = vmath.vector3(current_pos.x, current_pos.y + self.speed * dt * self.y_axis, current_pos.z)
+	go.set_position(new_pos)
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("trigger_response") then
+		local data = {damage = self.damage}
+		msg.post(message.other_id, "hit_by_bullet", data)
+		go.delete()
+	end
+end

@@ -1,0 +1,37 @@
+local config = require "upgrader.item.item_config"
+
+go.property("drop_speed", 200)
+go.property("duration", 5)
+
+function init(self)
+	self.drop_speed = config.drop_speed
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("trigger_response") then
+		local player = message.other_id
+		player = msg.url(nil, player, "player")
+		local speed_particle = "/player#speed"
+		particlefx.play(speed_particle)
+		local fire_rate_modifier = go.get(player, "fire_rate_modifier")
+		local new_fire_rate_modifier = fire_rate_modifier * 0.5
+		go.set(player, "fire_rate_modifier", new_fire_rate_modifier)
+		msg.post("/upgrader", "duration_timer", {
+			effect = "speed_boots",
+			player = player,
+			property = "fire_rate_modifier",
+			duration = self.duration,
+			particle_url = speed_particle
+		})
+		go.delete()
+	end
+end
+
+function update(self, dt)
+	local current_pos = go.get_position()
+	if current_pos.y <= 0 then
+		go.delete()
+	end
+	local new_pos = vmath.vector3(current_pos.x, current_pos.y - self.drop_speed * dt, current_pos.z)
+	go.set_position(new_pos)
+end

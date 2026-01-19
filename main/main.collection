@@ -1,0 +1,85 @@
+name: "main"
+instances {
+  id: "player"
+  prototype: "/player/player.go"
+  position {
+    x: 270.0
+    y: 128.0
+    z: 1.0
+  }
+}
+instances {
+  id: "cursor"
+  prototype: "/main/cursor.go"
+  position {
+    x: 172.0
+    y: 272.0
+  }
+}
+instances {
+  id: "spawner"
+  prototype: "/enemy/spawner.go"
+  position {
+    y: 1165.0
+    z: 1.0
+  }
+}
+instances {
+  id: "camera"
+  prototype: "/orthographic/camera.go"
+  position {
+    x: 270.0
+    y: 480.0
+  }
+  component_properties {
+    id: "script"
+    properties {
+      id: "automatic_zoom"
+      value: "true"
+      type: PROPERTY_TYPE_BOOLEAN
+    }
+  }
+}
+instances {
+  id: "upgrader"
+  prototype: "/upgrader/upgrader.go"
+}
+scale_along_z: 0
+embedded_instances {
+  id: "background"
+  data: "components {\n"
+  "  id: \"main\"\n"
+  "  component: \"/main/main.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"background\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/background/background.collection\\\"\\n"
+  "\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"bg_factory\"\n"
+  "  type: \"factory\"\n"
+  "  data: \"prototype: \\\"/background/cloud.go\\\"\\n"
+  "dynamic_prototype: true\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 270.0
+    y: 480.0
+    z: -0.1
+  }
+  scale3 {
+    x: 1.03986
+    y: 1.060261
+  }
+}
+embedded_instances {
+  id: "hud"
+  data: "components {\n"
+  "  id: \"gameplay\"\n"
+  "  component: \"/GUI/gameplay.gui\"\n"
+  "}\n"
+  ""
+}

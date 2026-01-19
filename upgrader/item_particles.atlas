@@ -1,0 +1,4 @@
+images {
+  image: "/assets/fx/trace_01.png"
+}
+extrude_borders: 2

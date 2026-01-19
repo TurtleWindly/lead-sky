@@ -1,0 +1,28 @@
+local ITEM_TYPES = {
+	"/upgrader/item/speed_boots.goc",
+}
+
+local effect_list = {}
+
+local function get_chance(percentage)
+	return math.random() < percentage
+end
+
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("create_drop") then
+		if get_chance(message.chance) then
+			local id = factory.create("#item_factory", message.pos)
+		end
+	elseif message_id == hash("duration_timer") then
+		if effect_list[message.effect] then
+			timer.cancel(effect_list[message.effect])
+		end
+		effect_list[message.effect] = timer.delay(message.duration, false, function()
+			-- Set modifier property to default (1.0)
+			go.set(message.player, message.property, 1)
+			particlefx.stop(message.particle_url)
+			effect_list[message.effect] = nil
+		end)
+	end
+end

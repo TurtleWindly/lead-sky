@@ -1,0 +1,17 @@
+go.property("ocean_speed", 100)
+local size
+
+function init(self)
+	size = go.get("#sprite", "size")
+end
+
+function update(self, dt)
+	local position = go.get_position()
+	position.y = position.y - self.ocean_speed * dt
+	if position.y + size.y * 0.5 <= 0 then
+		go.delete()
+		-- index = 2 equal to ocean
+		msg.post("/background", "create_bg", { index = 2, size = size})
+	end
+	go.set_position(position)
+end

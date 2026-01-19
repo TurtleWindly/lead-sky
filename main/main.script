@@ -1,0 +1,48 @@
+local screen = {
+	width = tonumber(sys.get_config("display.width")),
+	height = tonumber(sys.get_config("display.height"))
+}
+
+local bg = {
+	"/background/cloud.goc",
+	"/background/ocean.goc",
+}
+
+local center = vmath.vector3(screen.width * 0.5, screen.height * 0.5, 0)
+
+local function setup_bg()
+	factory.create("#bg_factory")
+	local second_cloud = factory.create("#bg_factory")
+	local second_cloud_pos = go.get_position(second_cloud)
+	second_cloud_pos.y = second_cloud_pos.y + screen.height
+	go.set_position(second_cloud_pos, second_cloud)
+	
+	factory.unload("#bg_factory")
+	-- Set prototype to ocean
+	factory.set_prototype("#bg_factory", bg[2])
+
+	factory.create("#bg_factory")
+	local second_ocean = factory.create("#bg_factory")
+	local second_ocean_pos = go.get_position(second_ocean)
+	second_ocean_pos.y = second_ocean_pos.y + screen.height
+	go.set_position(second_ocean_pos, second_ocean)
+	
+end
+
+function init(self)
+	msg.post("@render:", "use_fixed_fit_projection", { near = -1, far = 1 })
+	math.randomseed(os.time())
+	setup_bg()
+end
+
+function update(self, dt)
+	
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("create_bg") then
+		factory.unload("#bg_factory")
+		factory.set_prototype("#bg_factory", bg[message.index])
+		factory.create("#bg_factory", vmath.vector3(center.x, center.y + message.size.y, 0))
+	end
+end

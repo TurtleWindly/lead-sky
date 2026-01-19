@@ -1,0 +1,25 @@
+images {
+  image: "/assets/texture/ship.png"
+}
+images {
+  image: "/assets/texture/bullet/single_bullet.png"
+}
+images {
+  image: "/assets/texture/enemy/normal_enemy.png"
+}
+images {
+  image: "/assets/texture/ocean_bg.png"
+}
+images {
+  image: "/assets/texture/cloud.png"
+}
+images {
+  image: "/assets/texture/enemy/shotting_enemy.png"
+}
+images {
+  image: "/assets/texture/player/double_bullet_upgrade.png"
+}
+images {
+  image: "/assets/texture/items/speed_boots.png"
+}
+extrude_borders: 2

@@ -1,0 +1,67 @@
+go.property("fire_rate", 0.5)
+go.property("fire_rate_modifier", 1)
+
+local previous_fire_rate_modifier
+local machine_gun
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	self.dragging = false
+	self.cursor_inside = false
+	self.drag_offset = vmath.vector3(0, 0, 0)
+	previous_fire_rate_modifier = self.fire_rate_modifier
+
+	-- Smoke fx
+	particlefx.play("#smoke")
+
+	-- Auto shoot bullet
+	machine_gun = timer.delay(self.fire_rate, true, function()
+		local bullet_pos = go.get_position()
+		bullet_pos.y = bullet_pos.y + 50
+		factory.create("#factory", bullet_pos)
+	end)
+end
+
+function on_input(self, action_id, action)
+	if action_id == hash("touch") then
+		if action.pressed and self.cursor_inside then
+			self.dragging = true
+			local ship_pos = go.get_position()
+			local cursor_pos = vmath.vector3(action.x, action.y, 0)
+			self.drag_offset = ship_pos - cursor_pos
+		end
+
+		if action.released then
+			self.dragging = false
+		end
+	end
+
+	-- Drag ship
+	if self.dragging and action.x and action.y then
+		local new_x = action.x + self.drag_offset.x
+		local new_pos = vmath.vector3(new_x, go.get_position().y, 0)
+		go.set_position(new_pos)
+	end
+end
+
+function update(self, dt)
+	self.cursor_inside = false
+	if previous_fire_rate_modifier ~= self.fire_rate_modifier then
+		timer.cancel(machine_gun)
+		machine_gun = timer.delay(self.fire_rate * self.fire_rate_modifier, true, function()
+			local bullet_pos = go.get_position()
+			bullet_pos.y = bullet_pos.y + 50
+			factory.create("#factory", bullet_pos)
+		end)
+		previous_fire_rate_modifier = self.fire_rate_modifier
+	end
+end
+
+function on_message(self, message_id, message)
+	if message_id == hash("collision_response") then
+		self.cursor_inside = true
+	-- elseif message_id == hash("hit_by_bullet") then
+	-- 	go.delete()
+	-- 	particlefx.play("#explosion")
+	end
+end

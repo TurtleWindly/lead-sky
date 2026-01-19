@@ -1,0 +1,28 @@
+go.property("speed", 200)
+go.property("health", 1)
+go.property("score", 2)
+go.property("drop_chance", 0.5)
+go.property("fire_rate", 1)
+
+local enemy = require "enemy.enemy"
+
+function init(self)
+	-- Auto shoot bullet
+	timer.delay(self.fire_rate, true, function()
+		local bullet_pos = go.get_position()
+		bullet_pos.y = bullet_pos.y - 50
+		factory.create("#bullet_factory", bullet_pos, nil, { y_axis = -1 })
+	end)
+end
+
+function update(self, dt)
+	local pos = go.get_position()
+	enemy.check_alive(go, particlefx, msg, self.health, self.score, self.drop_chance, pos)
+	enemy.mover(go, self.speed, dt)
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("hit_by_bullet") then
+		self.health = enemy.hit_by_bullet(go, sprite, self.health, message.damage)
+	end
+end

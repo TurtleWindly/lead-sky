@@ -1,0 +1,10 @@
+name: "enemies"
+instances {
+  id: "normal_enemy"
+  prototype: "/enemy/normal_enemy.go"
+}
+instances {
+  id: "shotter_enemy"
+  prototype: "/enemy/shotter_enemy.go"
+}
+scale_along_z: 0
