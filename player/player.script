@@ -60,8 +60,9 @@ end
 function on_message(self, message_id, message)
 	if message_id == hash("collision_response") then
 		self.cursor_inside = true
-	-- elseif message_id == hash("hit_by_bullet") then
-	-- 	go.delete()
-	-- 	particlefx.play("#explosion")
+	elseif message_id == hash("hit_by_bullet") then
+		msg.post("/hud#game_over", "enable")
+		go.delete()
+		particlefx.play("#explosion")
 	end
 end

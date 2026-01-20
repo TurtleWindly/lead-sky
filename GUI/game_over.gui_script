@@ -7,6 +7,7 @@ end
 function init(self)
 	self.druid = druid.new(self)
 	self.button = self.druid:new_button("restart_button", restart_btn_clicked)
+	msg.post(".", "disable")
 end
 
 function final(self)
