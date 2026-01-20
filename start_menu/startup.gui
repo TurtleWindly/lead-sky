@@ -1,0 +1,44 @@
+script: "/start_menu/startup.gui_script"
+fonts {
+  name: "PublicPixel"
+  font: "/assets/fonts/PublicPixel.font"
+}
+nodes {
+  position {
+    x: 285.0
+    y: 482.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "play_button"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "PLAY"
+  font: "PublicPixel"
+  id: "text"
+  parent: "play_button"
+  inherit_alpha: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
