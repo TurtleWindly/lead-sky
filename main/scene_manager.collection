@@ -1,0 +1,22 @@
+name: "scene_manager"
+scale_along_z: 0
+embedded_instances {
+  id: "screen_manager"
+  data: "components {\n"
+  "  id: \"screen_manager\"\n"
+  "  component: \"/main/screen_manager.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"gameplay\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/main/main.collection\\\"\\n"
+  "\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"start_menu\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/GUI/startup.collection\\\"\\n"
+  "\"\n"
+  "}\n"
+  ""
+}
