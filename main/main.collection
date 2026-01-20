@@ -81,5 +81,9 @@ embedded_instances {
   "  id: \"gameplay\"\n"
   "  component: \"/GUI/gameplay.gui\"\n"
   "}\n"
+  "components {\n"
+  "  id: \"game_over\"\n"
+  "  component: \"/GUI/game_over.gui\"\n"
+  "}\n"
   ""
 }
