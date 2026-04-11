@@ -22,4 +22,7 @@ images {
 images {
   image: "/assets/texture/items/speed_boots.png"
 }
+images {
+  image: "/assets/texture/star_menu_bg.png"
+}
 extrude_borders: 2

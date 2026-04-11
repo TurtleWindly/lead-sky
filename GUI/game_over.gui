@@ -3,6 +3,10 @@ fonts {
   name: "PublicPixel"
   font: "/assets/fonts/PublicPixel.font"
 }
+textures {
+  name: "ui"
+  texture: "/main/ui.atlas"
+}
 nodes {
   position {
     x: 269.0
@@ -27,21 +31,16 @@ nodes {
     x: 288.0
     y: 363.0
   }
-  size {
-    x: 200.0
-    y: 100.0
-  }
-  color {
-    x: 0.0
-    y: 0.0
-    z: 0.0
-  }
   type: TYPE_BOX
+  texture: "ui/button_rectangle_depth_gloss"
   id: "restart_button"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
 nodes {
+  position {
+    y: 3.0
+  }
   size {
     x: 200.0
     y: 100.0

@@ -3,25 +3,25 @@ fonts {
   name: "PublicPixel"
   font: "/assets/fonts/PublicPixel.font"
 }
+textures {
+  name: "ui"
+  texture: "/main/ui.atlas"
+}
 nodes {
   position {
     x: 285.0
     y: 482.0
   }
-  size {
-    x: 200.0
-    y: 100.0
-  }
-  color {
-    y: 0.0
-    z: 0.0
-  }
   type: TYPE_BOX
+  texture: "ui/button_rectangle_depth_gloss"
   id: "play_button"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
 nodes {
+  position {
+    y: 4.0
+  }
   scale {
     x: 2.0
     y: 2.0
@@ -29,9 +29,6 @@ nodes {
   size {
     x: 200.0
     y: 100.0
-  }
-  color {
-    z: 0.0
   }
   type: TYPE_TEXT
   text: "PLAY"

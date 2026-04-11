@@ -24,7 +24,6 @@ function M.check_alive(go, particlefx, msg, health, score, drop_chance, pos)
 	if health <= 0 then
 		go.delete()
 		particlefx.play("#explosion")
-		msg.post("hud#gameplay", "add_score", {score = score})
 		msg.post("upgrader", "create_drop", {chance = drop_chance, pos = pos})
 	end
 end
